@@ -462,3 +462,10 @@ if async_load[? "type"] == "playgama_bridge_multiplayer_invite_to_room_callback"
 		// your logic here
 	}
 }
+
+if async_load[? "type"] == "playgama_bridge_multiplayer_get_invite_link_callback" {
+	if async_load[? "success"] {
+		// link to the current room to share, e.g. copy it to the clipboard
+		var invite_link = async_load[? "data"]
+	}
+}

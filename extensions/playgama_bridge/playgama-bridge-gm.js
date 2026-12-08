@@ -748,6 +748,10 @@ function playgamaBridgeMultiplayerIsInviteSupported() {
     return serializeData(window.bridge.multiplayer.isInviteSupported)
 }
 
+function playgamaBridgeMultiplayerIsInviteLinkSupported() {
+    return serializeData(window.bridge.multiplayer.isInviteLinkSupported)
+}
+
 function playgamaBridgeMultiplayerLaunchRoomId() {
     return serializeData(window.bridge.multiplayer.launchRoomId)
 }
@@ -833,6 +837,16 @@ function playgamaBridgeMultiplayerInviteToRoom(options) {
         })
         .catch((error) => {
             sendCallbackToGameMaker('multiplayer_invite_to_room', false, error && error.code)
+        })
+}
+
+function playgamaBridgeMultiplayerGetInviteLink() {
+    window.bridge.multiplayer.getInviteLink()
+        .then((data) => {
+            sendCallbackToGameMaker('multiplayer_get_invite_link', true, data)
+        })
+        .catch((error) => {
+            sendCallbackToGameMaker('multiplayer_get_invite_link', false, error && error.code)
         })
 }
 
