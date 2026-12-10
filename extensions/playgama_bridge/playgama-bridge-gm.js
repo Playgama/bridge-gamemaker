@@ -394,6 +394,10 @@ function playgamaBridgePlayerIsAuthorizationSupported() {
     return serializeData(window.bridge.player.isAuthorizationSupported)
 }
 
+function playgamaBridgePlayerIsEditProfileSupported() {
+    return serializeData(window.bridge.player.isEditProfileSupported)
+}
+
 function playgamaBridgePlayerIsAuthorized() {
     return serializeData(window.bridge.player.isAuthorized)
 }
@@ -430,6 +434,16 @@ function playgamaBridgePlayerAuthorize(options) {
         })
         .catch(() => {
             sendCallbackToGameMaker('player_authorize', false)
+        })
+}
+
+function playgamaBridgePlayerEditProfile() {
+    window.bridge.player.editProfile()
+        .then(() => {
+            sendCallbackToGameMaker('player_edit_profile', true)
+        })
+        .catch(() => {
+            sendCallbackToGameMaker('player_edit_profile', false)
         })
 }
 

@@ -115,6 +115,12 @@ if async_load[? "type"] == "playgama_bridge_player_authorize_callback" {
 	}
 }
 
+if async_load[? "type"] == "playgama_bridge_player_edit_profile_callback" {
+	if async_load[? "success"] {
+		// player name and photos are already updated
+	}
+}
+
 
 // social callbacks
 if async_load[? "type"] == "playgama_bridge_social_share_callback" {
